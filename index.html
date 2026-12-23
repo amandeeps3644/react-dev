@@ -3,7 +3,529 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Documkuhjkhkent</title>
+    <title>Classroom Seating Plan</title>
+    <style>
+      :root {
+        --ink: #1d2a35;
+        --muted: #7a8791;
+        --line: #dde3e6;
+        --green: #1d6b50;
+        --green-dark: #155541;
+        --green-soft: #eef5f1;
+        --paper: #fbfcfb;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-width: 1080px;
+        color: var(--ink);
+        background: #f3f5f4;
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+      }
+
+      button, input, select { font: inherit; }
+      button { cursor: pointer; }
+
+      .app {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 220px minmax(860px, 1fr);
+      }
+
+      .sidebar {
+        background: #18372f;
+        color: white;
+        padding: 22px 16px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 2px 8px 25px;
+        font-size: 17px;
+        font-weight: 750;
+        letter-spacing: -0.2px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        background: #e8f2ed;
+        color: #18372f;
+        font-size: 20px;
+      }
+
+      .nav-label {
+        color: #95aaa2;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        margin: 10px 10px 8px;
+      }
+
+      .nav-item {
+        height: 43px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 12px;
+        color: #cbd9d4;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .nav-item.active {
+        background: #edf4f0;
+        color: #1c5a46;
+      }
+
+      .nav-icon {
+        width: 19px;
+        text-align: center;
+        font-size: 17px;
+      }
+
+      .sidebar-footer {
+        margin-top: auto;
+        border-top: 1px solid rgba(255,255,255,.1);
+        padding: 16px 8px 2px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #d4e2dc;
+        color: #18372f;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .profile-name { font-size: 13px; font-weight: 700; }
+      .profile-role { color: #9fb2aa; font-size: 11px; margin-top: 3px; }
+
+      .main {
+        background: var(--paper);
+        padding: 20px 26px 26px;
+        min-height: 100vh;
+      }
+
+      .topbar {
+        height: 52px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      h1 {
+        margin: 1px 0 0;
+        font-size: 24px;
+        letter-spacing: -0.7px;
+      }
+
+      .top-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .icon-btn, .btn {
+        height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .icon-btn {
+        width: 38px;
+        font-size: 17px;
+      }
+
+      .btn {
+        padding: 0 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+      }
+
+      .btn.primary {
+        background: var(--green);
+        border-color: var(--green);
+        color: white;
+      }
+
+      .btn.primary:hover { background: var(--green-dark); }
+
+      .toolbar {
+        height: 56px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .select-wrap {
+        height: 38px;
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 8px;
+      }
+
+      .select-wrap select {
+        height: 36px;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 700;
+        padding: 0 30px 0 12px;
+      }
+
+      .search {
+        margin-left: auto;
+        width: 210px;
+        height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+        gap: 8px;
+      }
+
+      .search input {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        color: var(--ink);
+        background: transparent;
+        font-size: 13px;
+      }
+
+      .content {
+        display: grid;
+        grid-template-columns: minmax(620px, 1fr) 238px;
+        gap: 16px;
+      }
+
+      .classroom, .roll-panel {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: white;
+      }
+
+      .classroom {
+        height: 650px;
+        padding: 18px 20px 20px;
+      }
+
+      .board {
+        height: 44px;
+        width: 66%;
+        margin: 0 auto 28px;
+        border: 1px solid #cfd8d4;
+        border-radius: 5px;
+        background: #f7faf8;
+        display: grid;
+        place-items: center;
+        color: #8a9892;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+      }
+
+      .seats {
+        height: 520px;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(78px, 1fr));
+        grid-auto-rows: 76px;
+        gap: 22px 14px;
+        align-content: start;
+      }
+
+      .seat {
+        position: relative;
+        height: 76px;
+        border: 1px solid #dbe3df;
+        border-radius: 9px;
+        background: #fbfcfb;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 5px rgba(31,48,39,.025);
+        transition: .15s ease;
+      }
+
+      .seat:hover {
+        transform: translateY(-2px);
+        border-color: #aabeb5;
+        box-shadow: 0 5px 12px rgba(31,48,39,.08);
+      }
+
+      .seat.selected {
+        border: 2px solid var(--green);
+        background: var(--green-soft);
+      }
+
+      .seat.empty {
+        border-style: dashed;
+        background: #fafbfa;
+        color: #bac3bf;
+      }
+
+      .roll {
+        font-size: 18px;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -0.4px;
+      }
+
+      .seat-name {
+        max-width: 90%;
+        margin-top: 7px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: #76857f;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .seat.selected .roll { color: var(--green); }
+      .seat.selected .seat-name { color: #587168; }
+
+      .roll-panel {
+        height: 650px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .panel-head {
+        height: 57px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .panel-head strong { font-size: 14px; }
+      .count {
+        min-width: 27px;
+        height: 23px;
+        border-radius: 12px;
+        background: var(--green-soft);
+        color: var(--green);
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .roll-list {
+        overflow: auto;
+        padding: 7px;
+      }
+
+      .roll-row {
+        height: 43px;
+        border-radius: 7px;
+        display: grid;
+        grid-template-columns: 28px 1fr 20px;
+        align-items: center;
+        gap: 7px;
+        padding: 0 7px;
+        font-size: 12px;
+      }
+
+      .roll-row:hover { background: #f4f7f5; }
+      .roll-row.assigned { color: #99a49f; }
+      .roll-row.assigned .list-check { visibility: visible; }
+
+      .list-num {
+        width: 25px;
+        height: 25px;
+        border-radius: 6px;
+        background: #eef2f0;
+        display: grid;
+        place-items: center;
+        color: #65736d;
+        font-weight: 800;
+      }
+
+      .list-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 650;
+      }
+
+      .list-check {
+        visibility: hidden;
+        color: var(--green);
+        font-weight: 900;
+      }
+
+      @media (max-width: 1180px) {
+        .app { grid-template-columns: 190px minmax(890px, 1fr); }
+        .main { padding-left: 18px; padding-right: 18px; }
+      }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">⌂</div> SmartSchool</div>
+        <div class="nav-label">Workspace</div>
+        <div class="nav-item"><span class="nav-icon">▦</span> Dashboard</div>
+        <div class="nav-item active"><span class="nav-icon">▤</span> Seating Plan</div>
+        <div class="nav-item"><span class="nav-icon">♙</span> Students</div>
+        <div class="nav-item"><span class="nav-icon">▥</span> Classes</div>
+        <div class="nav-label" style="margin-top:24px">Manage</div>
+        <div class="nav-item"><span class="nav-icon">◎</span> Attendance</div>
+        <div class="nav-item"><span class="nav-icon">▧</span> Reports</div>
+        <div class="sidebar-footer">
+          <div class="avatar">AM</div>
+          <div><div class="profile-name">A. Morgan</div><div class="profile-role">Class Teacher</div></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <h1>Seating Plan</h1>
+          <div class="top-actions">
+            <button class="icon-btn" title="More options">⋯</button>
+            <button class="btn" id="printBtn">⎙ <span>Print</span></button>
+            <button class="btn primary" id="saveBtn">Save Plan</button>
+          </div>
+        </header>
+
+        <section class="toolbar">
+          <div class="select-wrap">
+            <select id="classSelect" aria-label="Class">
+              <option>Class 8-A</option>
+              <option>Class 8-B</option>
+              <option>Class 9-A</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <select id="roomSelect" aria-label="Room">
+              <option>Room 204</option>
+              <option>Room 205</option>
+              <option>Room 206</option>
+            </select>
+          </div>
+          <button class="btn" id="shuffleBtn">↻ <span>Shuffle</span></button>
+          <div class="search">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search roll no." />
+          </div>
+        </section>
+
+        <section class="content">
+          <div class="classroom">
+            <div class="board">Whiteboard</div>
+            <div class="seats" id="seats"></div>
+          </div>
+          <aside class="roll-panel">
+            <div class="panel-head"><strong>Student List</strong><span class="count" id="studentCount">36</span></div>
+            <div class="roll-list" id="rollList"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const names = [
+        "Aarav Shah","Anika Patel","Arjun Mehta","Aisha Khan","Daksh Gupta","Diya Singh",
+        "Kabir Rao","Kavya Sharma","Krish Nair","Myra Joshi","Neil Verma","Ishaan Iyer",
+        "Pari Malhotra","Reyansh Das","Riya Kapoor","Rudra Bose","Sara Ali","Shaan Kulkarni",
+        "Tara Menon","Vihaan Reddy","Zoya Sheikh","Aditya Jain","Avni Bhat","Dev Arora",
+        "Esha Pandey","Harsh Sethi","Ira Desai","Jai Mishra","Lavanya Rao","Manav Chopra",
+        "Naina Gill","Ojas Saxena","Prisha Roy","Rahul Kumar","Saanvi Tiwari","Yash Thakur"
+      ];
+
+      let order = Array.from({length: 36}, (_, i) => i);
+      let selected = null;
+
+      function renderSeats() {
+        const seats = document.getElementById("seats");
+        seats.innerHTML = "";
+        order.forEach((studentIndex, position) => {
+          const seat = document.createElement("button");
+          seat.className = "seat" + (selected === position ? " selected" : "");
+          seat.type = "button";
+          seat.innerHTML = `<span class="roll">${String(studentIndex + 1).padStart(2, "0")}</span>
+                            <span class="seat-name">${names[studentIndex]}</span>`;
+          seat.addEventListener("click", () => {
+            selected = selected === position ? null : position;
+            renderSeats();
+          });
+          seats.appendChild(seat);
+        });
+        renderList();
+      }
+
+      function renderList(filter = "") {
+        const list = document.getElementById("rollList");
+        list.innerHTML = "";
+        const normalized = filter.trim().toLowerCase();
+        names.forEach((name, i) => {
+          const roll = i + 1;
+          if (normalized && !String(roll).includes(normalized) && !name.toLowerCase().includes(normalized)) return;
+          const row = document.createElement("div");
+          row.className = "roll-row assigned";
+          row.innerHTML = `<span class="list-num">${String(roll).padStart(2, "0")}</span>
+                           <span class="list-name">${name}</span>
+                           <span class="list-check">✓</span>`;
+          list.appendChild(row);
+        });
+        document.getElementById("studentCount").textContent =
+          normalized ? list.children.length : names.length;
+      }
+
+      document.getElementById("searchInput").addEventListener("input", (event) => {
+        renderList(event.target.value);
+      });
+
+      document.getElementById("shuffleBtn").addEventListener("click", () => {
+        order = [...order].sort(() => Math.random() - 0.5);
+        selected = null;
+        renderSeats();
+      });
+
+      document.getElementById("saveBtn").addEventListener("click", (event) => {
+        const button = event.currentTarget;
+        button.textContent = "Saved";
+        setTimeout(() => button.textContent = "Save Plan", 1500);
+      });
+
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+      renderSeats();
+    </script>
+  </body>
 </html>
